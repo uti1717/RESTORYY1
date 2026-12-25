@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111a3b">
+  <meta name="description" content="RESTORY membantu mengatur waktu belajar dan istirahat.">
+  <title>RESTORY — Rest Your Body, Continue Your Story</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="sky" aria-hidden="true">
+    <span class="star star-one"></span>
+    <span class="star star-two"></span>
+    <span class="star star-three"></span>
+    <span class="star star-four"></span>
+    <span class="star star-five"></span>
+    <span class="star star-six"></span>
+    <span class="moon"></span>
+  </div>
+
+  <header class="topbar">
+    <button class="brand" id="logoHome" type="button" aria-label="Kembali ke beranda">
+      <span class="brand-mark">✦</span>
+      <span>RESTORY</span>
+    </button>
+    <span class="topbar-note">Rest Your Body, Continue Your Story</span>
+  </header>
+
+  <main class="shell">
+
+    <!-- BERANDA -->
+    <section class="screen active" id="home">
+      <div class="hero">
+        <p class="eyebrow">YOUR LITTLE SPACE TO RESET</p>
+
+        <h1>
+          Pelan-pelan saja,<br>
+          <span>kamu sedang bertumbuh.</span>
+        </h1>
+
+        <p class="hero-copy">
+          Atur waktu belajar, beri ruang untuk beristirahat,
+          dan lihat kembali proses yang sudah kamu jalani.
+        </p>
+
+        <button class="primary-btn" id="goSettings" type="button">
+          Mulai sesi <span>→</span>
+        </button>
+      </div>
+
+      <div class="home-cards">
+        <article class="info-card">
+          <div class="card-icon">◷</div>
+          <h3>Fokus Belajar</h3>
+          <p>
+            Atur waktu agar kamu bisa mulai belajar dengan lebih terarah.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <div class="card-icon">☾</div>
+          <h3>Waktu Istirahat</h3>
+          <p>
+            Ambil jeda di antara sesi. Kamu tidak harus terus-menerus produktif.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <div class="card-icon">✧</div>
+          <h3>Refleksi Diri</h3>
+          <p>
+            Lihat kembali prosesmu dan tentukan hal kecil yang ingin diperbaiki.
+          </p>
+        </article>
+      </div>
+
+      <p class="home-quote">
+        “Setiap langkah kecil tetap berarti.”
+      </p>
+    </section>
+
+
+    <!-- PENGATURAN -->
+    <section class="screen" id="settings">
+      <div class="section-heading">
+        <p class="eyebrow">SEBELUM KITA MULAI</p>
+        <h2>Atur sesi belajarmu</h2>
+        <p>
+          Sesuaikan waktu dengan kebutuhanmu.
+          Kamu bisa mengubahnya kapan saja sebelum sesi dimulai.
+        </p>
+      </div>
+
+      <div class="settings-card">
+
+        <label class="setting-row" for="studyMinutes">
+          <span>
+            <strong>Waktu fokus</strong>
+            <small>Durasi untuk belajar</small>
+          </span>
+
+          <span class="number-control">
+            <input id="studyMinutes" type="number" min="5" max="120" value="25">
+            <em>menit</em>
+          </span>
+        </label>
+
+        <div class="setting-divider"></div>
+
+        <label class="setting-row" for="breakMinutes">
+          <span>
+            <strong>Waktu istirahat</strong>
+            <small>Durasi untuk mengambil jeda</small>
+          </span>
+
+          <span class="number-control">
+            <input id="breakMinutes" type="number" min="1" max="30" value="5">
+            <em>menit</em>
+          </span>
+        </label>
+
+        <div class="setting-divider"></div>
+
+        <label class="setting-row" for="sessionCount">
+          <span>
+            <strong>Jumlah sesi fokus</strong>
+            <small>Berapa kali kamu ingin belajar</small>
+          </span>
+
+          <span class="number-control">
+            <input id="sessionCount" type="number" min="1" max="12" value="4">
+            <em>sesi</em>
+          </span>
+        </label>
+
+      </div>
+
+      <p class="helper-text">
+        Pengaturan awal: 25 menit fokus, 5 menit istirahat, dan 4 sesi.
+      </p>
+
+      <p class="error-message" id="settingsError" role="alert"></p>
+
+      <div class="button-row">
+        <button class="secondary-btn" id="backHome" type="button">
+          ← Kembali
+        </button>
+
+        <button class="primary-btn" id="startProgram" type="button">
+          Mulai fokus <span>→</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- TIMER -->
+    <section class="screen" id="timerPage">
+
+      <div class="timer-heading">
+        <p class="eyebrow" id="modeEyebrow">SESI 1 DARI 4</p>
+        <h2 id="modeTitle">Waktu Fokus</h2>
+        <p id="modeDescription">
+          Satu hal dalam satu waktu. Kamu bisa melakukannya.
+        </p>
+      </div>
+
+      <div class="timer-card">
+
+        <div class="progress-wrap">
+          <svg class="progress-svg" viewBox="0 0 260 260" aria-hidden="true">
+            <circle class="progress-track" cx="130" cy="130" r="116"></circle>
+            <circle class="progress-ring" id="timerCircle" cx="130" cy="130" r="116"></circle>
+          </svg>
+
+          <div class="timer-center">
+            <span class="timer-symbol" id="timerSymbol">✦</span>
+            <strong id="timeDisplay">25:00</strong>
+            <span id="timerCaption">WAKTU FOKUS</span>
+          </div>
+        </div>
+
+        <div class="timer-actions">
+          <button class="primary-btn" id="pauseBtn" type="button">
+            Mulai
+          </button>
+
+          <button class="secondary-btn" id="resetBtn" type="button">
+            Ulangi waktu
+          </button>
+        </div>
+
+        <p class="timer-status" id="timerStatus" aria-live="polite">
+          Tekan mulai saat kamu siap.
+        </p>
+
+        <div class="break-reminder" id="breakReminder" role="status">
+          Satu menit lagi waktu istirahatmu selesai.
+          Bersiap untuk kembali fokus, ya.
+        </div>
+
+
+        <!-- MEMORY CHALLENGE -->
+        <section class="mini-game" id="miniGameSection" aria-label="Memory Challenge">
+
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">BREAK TIME ACTIVITY</p>
+              <h3>Memory Challenge</h3>
+              <p class="game-subtitle">
+                Cocokkan pasangan simbol dan lanjutkan tantangannya.
+              </p>
+            </div>
+
+            <button
+              class="secondary-btn game-toggle"
+              id="toggleGame"
+              type="button"
+              aria-expanded="false">
+              Buka game
+            </button>
+          </div>
+
+          <div class="game-panel" id="miniGamePanel" hidden>
+
+            <div class="game-level-top">
+              <div>
+                <strong id="currentLevelTitle">Level 1</strong>
+                <small id="currentLevelDescription">
+                  Temukan 2 pasangan.
+                </small>
+              </div>
+
+              <span class="game-moves">
+                Langkah: <b id="gameMoves">0</b>
+              </span>
+            </div>
+
+            <div class="game-progress">
+              <div class="game-progress-fill" id="levelProgressFill"></div>
+            </div>
+
+            <p class="game-progress-text" id="levelProgressText">
+              Level 1 dari 10
+            </p>
+
+            <div class="game-stats">
+              <span>Pasangan ditemukan</span>
+              <strong id="gameMatches">0 / 2</strong>
+            </div>
+
+            <div
+              class="game-board"
+              id="gameBoard"
+              aria-label="Kartu Memory Challenge">
+            </div>
+
+            <p class="game-status" id="gameStatus" aria-live="polite">
+              Pilih dua kartu untuk menemukan pasangan.
+            </p>
+
+            <div class="game-buttons">
+              <button class="secondary-btn" id="restartGame" type="button">
+                Ulangi level
+              </button>
+
+              <button class="primary-btn" id="nextLevelBtn" type="button" hidden>
+                Level berikutnya →
+              </button>
+            </div>
+
+            <p class="game-note">
+              Game ini opsional. Jika tubuhmu membutuhkan istirahat,
+              kamu boleh menutupnya dan beristirahat tanpa bermain.
+            </p>
+
+          </div>
+        </section>
+
+      </div>
+
+      <div class="timer-footer">
+        <span id="progressText">Sesi fokus 1 / 4</span>
+        <button class="text-btn" id="endSession" type="button">
+          Akhiri sesi
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- REFLEKSI -->
+    <section class="screen" id="completed">
+
+      <div class="completion-hero">
+        <div class="completion-icon">✧</div>
+
+        <p class="eyebrow">YOU MADE IT THROUGH</p>
+
+        <h2>Sesi selesai!</h2>
+
+        <p>
+          Kamu sudah meluangkan waktu untuk belajar dan beristirahat.
+          Beri apresiasi untuk usahamu hari ini.
+        </p>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary-card">
+          <span class="summary-icon">✦</span>
+          <strong id="summarySessions">0</strong>
+          <small>Sesi fokus selesai</small>
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-icon">◷</span>
+          <strong id="summaryMinutes">0</strong>
+          <small>Menit belajar</small>
+        </article>
+      </div>
+
+      <div class="reflection-card">
+
+        <p class="eyebrow">A MOMENT TO REFLECT</p>
+
+        <h3>Bagaimana proses belajarmu?</h3>
+
+        <p class="reflection-intro">
+          Tidak ada jawaban benar atau salah.
+          Pilih yang paling menggambarkan pengalamanmu.
+        </p>
+
+        <div class="reflection-options">
+
+          <label class="reflection-option">
+            <input type="radio" name="reflection"
+              value="Aku berhasil fokus dan menyelesaikan sesi belajarku.">
+            <span class="option-emoji">🌟</span>
+            <span>Aku berhasil fokus dan menyelesaikan sesi belajarku.</span>
+          </label>
+
+          <label class="reflection-option">
+            <input type="radio" name="reflection"
+              value="Aku sempat terdistraksi, tetapi tetap berusaha melanjutkan.">
+            <span class="option-emoji">🌙</span>
+            <span>Aku sempat terdistraksi, tetapi tetap berusaha melanjutkan.</span>
+          </label>
+
+          <label class="reflection-option">
+            <input type="radio" name="reflection"
+              value="Aku menyadari bahwa aku masih perlu mengatur waktu dengan lebih baik.">
+            <span class="option-emoji">🌱</span>
+            <span>Aku menyadari bahwa aku masih perlu mengatur waktu dengan lebih baik.</span>
+          </label>
+
+          <label class="reflection-option">
+            <input type="radio" name="reflection"
+              value="Aku membutuhkan lebih banyak jeda dan waktu istirahat.">
+            <span class="option-emoji">☁️</span>
+            <span>Aku membutuhkan lebih banyak jeda dan waktu istirahat.</span>
+          </label>
+
+        </div>
+
+        <label class="note-label" for="personalNote">
+          Catatan pribadi (opsional)
+        </label>
+
+        <textarea
+          id="personalNote"
+          rows="3"
+          maxlength="500"
+          placeholder="Tuliskan hal yang ingin kamu ingat atau perbaiki pada sesi berikutnya...">
+        </textarea>
+
+        <p class="save-status" id="saveStatus" aria-live="polite"></p>
+
+        <div class="button-row reflection-buttons">
+          <button class="secondary-btn" id="homeFromComplete" type="button">
+            Kembali ke beranda
+          </button>
+
+          <button class="primary-btn" id="saveReflection" type="button">
+            Simpan refleksi
+          </button>
+        </div>
+
+      </div>
+
+      <p class="closing-line">
+        Rest your body, take care of yourself, and continue your story. ✦
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    RESTORY · Rest Your Body, Continue Your Story
+  </footer>
+
+</body>
+</html>
